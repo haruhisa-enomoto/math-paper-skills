@@ -33,8 +33,11 @@ unchanged:
 - [`polish-math-prose`](../polish-math-prose/SKILL.md): the polisher's
   skill, which writes the `REVISION-NOTES.md` the auditor reads.
 
-The host must provide `codex` and `agy` logged in with subscription accounts,
-and a paper overlay with build and diagnostic commands.
+The host must provide `codex` logged in, a paper overlay with build and
+diagnostic commands, and an owner who runs the polisher in their own `agy`
+window. The coordinator never launches `agy`: Google's Antigravity terms
+forbid third-party agents from invoking it on consumer plans, and a breach
+can suspend the owner's Antigravity and Gemini CLI accounts.
 
 ## Before starting
 
@@ -49,17 +52,18 @@ references after context compaction or a session restart.
 | Role | Default worker | Session |
 |---|---|---|
 | Coordinator | Claude Opus, top-level session | this session |
-| Writer | Codex (GPT-6-Astra) with `write-research-paper` | one resumed session per paper |
+| Writer | Codex with `write-research-paper` | one resumed session per paper |
 | FR and SE readers | fresh Claude Opus subagents with `read-research-paper` | new per run; FR continued across its segments |
 | Plain reader | fresh agent with no skills, no direction, no history | new per run |
-| Polisher | Gemini 4 Argon via `agy` with `polish-math-prose` | one resumed conversation per polish phase |
-| Math auditor | Codex (GPT-6-Astra), read-only | one session per polish phase; a new session for the final audit |
+| Polisher | Gemini via `agy`, launched by the owner, with `polish-math-prose` | the owner's agy conversation, one per polish phase |
+| Math auditor | Codex, read-only | one session per polish phase; a new session for the final audit |
 
 The coordinator must be the top-level agent: it spawns the readers and
-continues the FR reader segment by segment. Pin each worker's model and
-effort as the routing reference shows; FR and SE stay at medium effort. The
-state file records the actual model, effort, and session identity of every
-worker.
+continues the FR reader segment by segment. Pin each coordinator-launched
+worker's model and effort as the routing reference shows; FR and SE stay at
+medium effort. The owner chooses the polisher's model and effort. The state
+file records the actual model, effort, and session identity of every worker,
+taking the polisher's from the owner.
 
 ## Phases
 
@@ -148,7 +152,9 @@ proceed without waiting for approval.
   Do not put owner style rules, locks, expected findings, prior reviews, or
   proposed repairs into a direction unless the owner explicitly asks for a
   specific item to be there.
-- **Polisher turns.** Let the polisher rewrite freely, including proof
+- **Polisher turns.** These are owner-launched handoffs (see the routing
+  reference): write the prompt file, stop, and resume when the owner says
+  the step is done. Let the polisher rewrite freely, including proof
   exposition, new overview text, the story of the abstract and
   introduction, and larger reorganization of the body. Expect mathematical slips; the auditor
   catches them. Give the polisher only the scope, the locked owner decisions,

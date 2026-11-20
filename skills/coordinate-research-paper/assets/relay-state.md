@@ -6,7 +6,7 @@ Manuscript: {{MAIN_TEX_PATH}}
 Review directory: {{REVIEW_DIR}}
 Writing state (writer's record): {{WRITING_STATE_PATH}}
 Current revision: {{REVISION}}
-Phase: draft | relay | plain | polish | final | waiting for owner
+Phase: draft | relay | plain | polish | final | waiting for owner (gate, or polish-N handoff with prompt path)
 Structural version: {{N}} (rounds on this version: {{K}})
 Owner scope for this relay: {{SCOPE}}
 
