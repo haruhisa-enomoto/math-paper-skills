@@ -37,6 +37,14 @@ and
 and the host project's paper-writing overlay (such as `docs/PAPER-WRITING.md`)
 if present.
 
+If the overlay names an author phrasebook (a curated list of the author's own
+connective and reasoning phrases, such as `docs/OWNER-PHRASEBOOK.md`), read it
+completely as well. It is the target voice of the rewrite: replace connectives
+that it lists as foreign to the author with the author's frames, and follow
+its rules for strictness and for looking up a missing phrase in the author's
+papers. A frame fixes wording only; what fills it must still be a formula or
+a defined object with its property, as the anti-patterns guide requires.
+
 ## Mode 1: Fresh-eyes prose and presentation rewrite (`rewrite`)
 
 Use this mode when asked to review and rewrite a manuscript (or named sections)
@@ -119,12 +127,16 @@ directory or owner-specified path) with:
 
 1. **Summary of prose and organizational improvements** by section;
 2. **Structural changes**, if any: every moved result and every merged,
-   split, added, or removed section, with old and new locations; and
+   split, added, or removed section, with old and new locations;
 3. **Substantive mathematical and proof-presentation log**: an explicit list of
    every location (with file, theorem/lemma/proposition number, and line range)
    where you unpacked a proof step, reordered or combined deductions, rewrote a
    formula or sign convention, adjusted a quantifier or hypothesis, or
-   simplified an argument, explaining briefly what changed and why.
+   simplified an argument, explaining briefly what changed and why; and
+4. **Phrasebook additions**, if the host has an author phrasebook: each phrase
+   you used that the phrasebook does not list, with where it occurs in the
+   author's papers or, if it does not occur there, the manuscript location
+   flagged for the author.
 
 This log allows the mathematical auditor to focus immediately on every place
 where mathematical meaning could have shifted.

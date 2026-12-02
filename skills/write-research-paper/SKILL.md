@@ -29,7 +29,21 @@ Before editing, read completely the shared
 [workflow](references/workflow.md), the
 [paper-writing guide](references/paper-writing.md), and the host's relevant
 paper overlay. Reread them before the next edit after context compaction or a
-session restart. The guide's private-process rules apply to every repair:
+session restart.
+
+If the host overlay names an author phrasebook (a curated list of the
+author's own connective and reasoning phrases, such as
+`docs/OWNER-PHRASEBOOK.md`), read it completely too. Take every connective
+phrase you write (sentence openings, links between clauses, how results and
+citations are invoked, how proofs and sections begin and end) from it, and
+follow its own rules for strictness, for looking up a missing phrase in the
+author's papers, and for recording additions. The phrasebook governs wording
+only: the exactness rules of the guide and the standard still decide what
+fills each phrase, so a listed frame never licenses a coined label or a
+result used as an actor. Like the overlay, it is writer-side material and
+never goes to an isolated reader.
+
+The guide's private-process rules apply to every repair:
 never answer an owner or reviewer question, or report a finding, inside the
 manuscript. Locate the manuscript revision and existing writing state. For a
 substantial task, adapt [writing-state.md](assets/writing-state.md) without
