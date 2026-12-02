@@ -10,13 +10,9 @@ record the verified form in the state file.
 - Run long worker commands as tracked background tasks of the coordinator's
   harness, so that completion is reported. Never detach a worker with
   `nohup`, `&`, `disown`, or `setsid`.
-- Run Codex on the owner's subscription login, not an API key. Before the
-  first call, check that no API-key environment variable (for example
-  `OPENAI_API_KEY`) is set for the worker; unset it for the call if it is.
-- Never launch `agy` (or any Antigravity client) yourself, in any form:
-  not directly, not through a script, not through `!`-style shell escapes.
-  Google's Antigravity terms forbid third-party agents from invoking it on
-  consumer plans. The polisher runs only in the owner's own `agy` window.
+- Use subscription logins, not API keys. Before the first call, check that
+  no API-key environment variable (for example `OPENAI_API_KEY`) is set for
+  the worker; unset it for the call if it is.
 - Keep worker prompts short and factual: what arrived, what to do, which
   skill to load, what to return. Do not add diagnoses, expectations, or
   opinions about the manuscript.
@@ -30,9 +26,8 @@ record the verified form in the state file.
 - When the coordinator discards a worker's partial edits at the owner's
   direction, say so in one factual line in the next prompt to that worker,
   so that it does not re-apply them.
-- Pin the model and effort on every coordinator-launched call, as in the
-  commands below, so that a changed tool default cannot switch a worker
-  silently. Record the pinned values in the state file. The reader subagents
+- Pin the model and effort on every call, as in the commands below, so
+  that a changed tool default cannot switch a worker silently. Record the pinned values in the state file. The reader subagents
   get theirs from their agent definitions. The model names live only in the
   table below; update them there when they change.
 
@@ -41,7 +36,7 @@ record the verified form in the state file.
 | Role | Model | Effort | How it is pinned |
 |---|---|---|---|
 | Writer, auditor | `gpt-6.2-astra` | high | `-m gpt-6.2-astra -c model_reasoning_effort="high"` |
-| Polisher | owner's choice | owner's choice | set by the owner in their `agy` window; record what the owner reports |
+| Polisher | `gemini-4-neon-high` | high (in the model ID) | `--model gemini-4-neon-high`; do not add `--effort` |
 | FR, SE | Claude Opus | medium | agent definition front matter |
 | Plain reader | Claude Opus | session default | fresh subagent |
 
@@ -192,42 +187,26 @@ form; cite locations.
 Give the plain reader both the TeX and the compiled PDF, so that its result
 numbers match the paper.
 
-Worker: a fresh Claude Opus subagent. Save the reply verbatim.
+Default worker: a fresh Claude Opus subagent. The owner may choose a Gemini
+model via `agy` instead; record the choice in the state file. Save the reply
+verbatim.
 
-## Polisher (owner-launched agy)
+## Polisher (agy)
 
-The coordinator never runs `agy`. Each polish or repair turn is a handoff to
-the owner:
+First call, capturing `conversation_id` from the JSON output. Put every flag
+before `-p`; the argument after `-p` is the prompt.
 
-1. Write a self-contained prompt file `<review-dir>/polish-<n>-prompt.md`
-   from the rewrite or repair prompt below, filled in with paths relative
-   to the repository root. Name no model or effort; the owner sets those.
-   The polisher has no other context, so the file must name the manuscript,
-   the scope, the build and diagnostic commands, and the checkpoint rule.
-2. Set the state file's phase to "waiting for owner: polish-<n>", with the
-   prompt path and the expected starting revision.
-3. Stop and tell the owner, in two or three lines: the prompt path, whether
-   this step needs a **new** agy conversation (a rewrite, which needs fresh
-   eyes) or the **same** one (a repair within the phase), and the line to
-   paste: `Read and follow <review-dir>/polish-<n>-prompt.md`.
-4. When the owner says the step is done, read `<review-dir>/polish-<n>-done.md`,
-   record the model and conversation the owner reports (ask once if they did
-   not say; "unknown" is acceptable), and check the step as in "Checking a
-   returned step". Then run the auditor.
-
-If the done file is missing, the revision did not change, or the build
-fails, tell the owner what is missing and wait; do not repair the step
-yourself. `agy` in `accept-edits` mode edits files and runs shell commands
-without asking, so keep the prompt scoped to the manuscript.
-
-Every prompt file ends with:
-
-```text
-When finished, write <review-dir>/polish-<n>-done.md with: the new
-revision (commit hash), whether the build and host diagnostics passed,
-the page count, and a short list of what you changed. Do not start the
-math audit or any review.
+```sh
+agy --output-format json --model gemini-4-neon-high --mode accept-edits \
+  -p "<prompt>" > <review-dir>/polish-<n>.json
 ```
+
+Later turns: add `--conversation <id>` before `-p`. A rewrite needs fresh
+eyes, so each polish phase starts a new conversation; repairs within the
+phase resume it. In `accept-edits` mode agy edits files and also runs shell
+commands (build, git) without asking, so it is not sandboxed; keep its
+prompts scoped to the manuscript. Stop if a print-mode run waits for
+approval.
 
 Rewrite prompt:
 

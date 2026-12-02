@@ -29,8 +29,7 @@ independent exposition review, and natural mathematical prose polishing:
    converge.
 2. **Phase 2 — Natural math-English & proof-presentation rewrite
    (`polish-math-prose`, `rewrite` mode):** A prose-specialist model (e.g. a
-   Gemini model that the owner runs in their own `agy` window; Antigravity's
-   terms forbid other agents from launching `agy` on consumer plans) reads the `.tex` files with fresh eyes (ignoring prior
+   Gemini model run through `agy`) reads the `.tex` files with fresh eyes (ignoring prior
    `.research-scratch` review logs and `REVISION-BATCH.md`), rewrites cumulative
    patch syntax and compressed proof steps into natural mathematical English,
    and records every substantive mathematical argument touch in
